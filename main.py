@@ -71,6 +71,46 @@ def search_expense():
 
         print("No expenses found")
 
+def delete_expense():
+
+    rows = []
+
+    with open("expenses.csv", "r") as file:
+
+        reader = csv.reader(file)
+
+        rows = list(reader)
+
+    print()
+
+    for i in range(1, len(rows)):
+
+        print(
+            f"{i}. {rows[i][0]} | {rows[i][1]} | ₹{rows[i][2]}"
+        )
+
+    choice = int(input("\nEnter expense number to delete: "))
+
+    if 1 <= choice < len(rows):
+
+        rows.pop(choice)
+
+        with open(
+            "expenses.csv",
+            "w",
+            newline=""
+        ) as file:
+
+            writer = csv.writer(file)
+
+            writer.writerows(rows)
+
+        print("Expense deleted")
+
+    else:
+
+        print("Invalid selection")
+
 def main():
 
     print("\nEXPENSE TRACKER")
@@ -82,6 +122,8 @@ def main():
     print("3 - Expense Summary")
 
     print("4 - Search Expense")
+
+    print("5 - Delete Expense")
 
     choice = input("\nEnter choice: ")
 
@@ -100,6 +142,10 @@ def main():
     elif choice == "4":
 
         search_expense()
+
+    elif choice == "5":
+
+        delete_expense()
 
     else:
 
