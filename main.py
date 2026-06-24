@@ -31,6 +31,21 @@ def view_expenses():
 
             print(f"{row[0]} | {row[1]} | ₹{row[2]}")
 
+def expense_summary():
+
+    total = 0
+
+    with open("expenses.csv", "r") as file:
+
+        reader = csv.reader(file)
+
+        next(reader)
+
+        for row in reader:
+
+            total += int(row[2])
+
+    print(f"\nTotal Expenses: ₹{total}")
 
 def main():
 
@@ -39,6 +54,8 @@ def main():
     print("1 - Add Expense")
 
     print("2 - View Expenses")
+
+    print("3 - Expense Summary")
 
     choice = input("\nEnter choice: ")
 
@@ -49,6 +66,10 @@ def main():
     elif choice == "2":
 
         view_expenses()
+
+    elif choice == "3":
+
+        expense_summary()
 
     else:
 
