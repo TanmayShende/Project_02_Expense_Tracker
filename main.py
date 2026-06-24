@@ -113,43 +113,48 @@ def delete_expense():
 
 def main():
 
-    print("\nEXPENSE TRACKER")
+    while True:
 
-    print("1 - Add Expense")
+        print("\nEXPENSE TRACKER")
 
-    print("2 - View Expenses")
+        print("1 - Add Expense")
+        print("2 - View Expenses")
+        print("3 - Expense Summary")
+        print("4 - Search Expense")
+        print("5 - Delete Expense")
+        print("6 - Exit")
 
-    print("3 - Expense Summary")
+        choice = input("\nEnter choice: ")
 
-    print("4 - Search Expense")
+        if choice == "1":
 
-    print("5 - Delete Expense")
+            add_expense()
 
-    choice = input("\nEnter choice: ")
+        elif choice == "2":
 
-    if choice == "1":
+            view_expenses()
 
-        add_expense()
+        elif choice == "3":
 
-    elif choice == "2":
+            expense_summary()
 
-        view_expenses()
+        elif choice == "4":
 
-    elif choice == "3":
+            search_expense()
 
-        expense_summary()
+        elif choice == "5":
 
-    elif choice == "4":
+            delete_expense()
 
-        search_expense()
+        elif choice == "6":
 
-    elif choice == "5":
+            print("Goodbye")
 
-        delete_expense()
+            break
 
-    else:
+        else:
 
-        print("Invalid choice")
+            print("Invalid choice")
 
 
 main()
