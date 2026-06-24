@@ -61,7 +61,7 @@ def search_expense():
 
         for row in reader:
 
-            if row[1].lower() == search.lower():
+            if len(row) == 3 and row[1].lower() == search.lower():
 
                 print(f"{row[0]} | {row[1]} | ₹{row[2]}")
 
