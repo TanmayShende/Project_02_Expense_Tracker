@@ -47,6 +47,30 @@ def expense_summary():
 
     print(f"\nTotal Expenses: ₹{total}")
 
+def search_expense():
+
+    search = input("\nEnter category: ")
+
+    found = False
+
+    with open("expenses.csv", "r") as file:
+
+        reader = csv.reader(file)
+
+        next(reader)
+
+        for row in reader:
+
+            if row[1].lower() == search.lower():
+
+                print(f"{row[0]} | {row[1]} | ₹{row[2]}")
+
+                found = True
+
+    if not found:
+
+        print("No expenses found")
+
 def main():
 
     print("\nEXPENSE TRACKER")
@@ -56,6 +80,8 @@ def main():
     print("2 - View Expenses")
 
     print("3 - Expense Summary")
+
+    print("4 - Search Expense")
 
     choice = input("\nEnter choice: ")
 
@@ -70,6 +96,10 @@ def main():
     elif choice == "3":
 
         expense_summary()
+
+    elif choice == "4":
+
+        search_expense()
 
     else:
 
